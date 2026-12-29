@@ -1,0 +1,151 @@
+%!TEX TS-program = xelatex
+%!TEX encoding = UTF-8 Unicode
+% Vietnamese version of cv.tex (same template, content in one file).
+% Build: xelatex cv_vi.tex
+
+\documentclass[11pt, a4paper]{awesome-cv}
+\usepackage{tikz}
+
+\geometry{left=1.4cm, top=1.0cm, right=1.4cm, bottom=1.2cm, footskip=.5cm}
+\fontdir[fonts/]
+\colorlet{awesome}{awesome-red}
+\setbool{acvSectionColorHighlight}{true}
+\renewcommand{\acvHeaderSocialSep}{\quad\textbar\quad}
+
+% English hyphenation patterns must not split Vietnamese syllables
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+%-------------------------------------------------------------------------------
+%	PERSONAL INFORMATION
+%-------------------------------------------------------------------------------
+\name{TRƯƠNG HOÀNG}{PHÚC}
+\position{Kỹ sư phần mềm Backend (Go)}
+\address{TP. Hồ Chí Minh, Việt Nam}
+
+\mobile{(+84) 922 922 865}
+\email{remsokawaii1@gmail.com}
+\github{phuc16}
+\linkedin{phuc-truong-hoang-33559a232}
+
+% Same as \cventry but without the description row (no empty line after the entry)
+\newcommand*{\cventrynodesc}[4]{%
+  \vspace{-2.0mm}
+  \setlength\tabcolsep{0pt}
+  \setlength{\extrarowheight}{0pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} L{\textwidth - 4.5cm} R{4.5cm}}
+    \entrytitlestyle{#2} & \entrylocationstyle{#3} \\
+    \entrypositionstyle{#1} & \entrydatestyle{#4}
+  \end{tabular*}\par\vspace{1.5mm}%
+}
+
+\begin{document}
+
+\makecvheader[C]
+
+%-------------------------------------------------------------------------------
+\cvsection{Kinh nghiệm làm việc}
+\begin{cventries}
+  \cvsimpleentry
+    {\textbf{VinCSS Cybersecurity, Lập trình viên Backend}}
+    {TP. Hồ Chí Minh, 10/2023 - Hiện tại}
+    {
+      \begin{cvitems}
+        \item {Xây dựng các service Go cho \textbf{nền tảng FIDO2/IAM} gồm \textbf{9 microservice} và 3 web app; đóng góp code nhiều nhất ở 2 service.}
+        \item {Thay SSE bằng \textbf{Redis polling} cho đăng nhập qua push FCM: \textbf{giảm 2,5 lần bộ nhớ}, 20.000 người dùng chờ/node (load test).}
+        \item {Bổ sung index DB: \textbf{từ 12,7 s xuống 1,5 ms} với 10 triệu người dùng (8.500$\times$), từ 5 lên 5.000 req/s (1.000$\times$), theo benchmark.}
+        \item {Cache kết quả kiểm tra RBAC trong Redis (nhanh gấp 6 lần); xây dựng chế độ single-binary (giảm 4 lần bộ nhớ); cache OAuth2 client registry (tra cứu nhanh gấp 16 lần).}
+        \item {Xây dựng luồng đăng ký thiết bị, thẻ định danh (khóa FIDO2, CCCD) và session trên Redis (Standalone, Sentinel, Cluster).}
+        \item {Xây dựng tính năng quản trị (RBAC, backup/restore, tìm kiếm, kiểm soát license) và làm lại luồng thông báo qua \textbf{RabbitMQ}.}
+        \item {Thêm \textbf{xác thực gRPC} cho tất cả service và rate limit theo IP cho các endpoint push (30 request/phút).}
+        \item {Triển khai tracing với \textbf{OpenTelemetry} và correlation ID xuyên suốt các lời gọi gRPC và HTTP.}
+        \item {Loại bỏ submodule dùng chung khỏi 9 repository; hướng dẫn một thực tập sinh làm quen công việc và review pull request.}
+        \item {Công nghệ: Go, gRPC, Redis, RabbitMQ, MySQL/PostgreSQL, OpenTelemetry, Docker, GitLab CI.}
+      \end{cvitems}
+    }
+
+  \cvsimpleentry
+    {\textbf{WEE Digital, Lập trình viên Backend}}
+    {TP. Hồ Chí Minh, 03/2023 - 10/2023}
+    {
+      \begin{cvitems}
+        \item {Xây dựng backend Go (Gin) và SQL quản lý giao dịch thẻ, khoản vay cho khách hàng tài chính (outsource, không nêu tên).}
+        \item {Công nghệ: Go, Gin, SQL.}
+      \end{cvitems}
+    }
+
+  \cvsimpleentry
+    {\textbf{Cohota, Lập trình viên Full-stack}}
+    {TP. Hồ Chí Minh, 06/2022 - 02/2023}
+    {
+      \begin{cvitems}
+        \item {Xây dựng website quản lý nội dung tương tác dựa trên H5P, triển khai trên cloud.}
+        \item {Công nghệ: Node.js, React.js, PostgreSQL.}
+      \end{cvitems}
+    }
+\end{cventries}
+
+%-------------------------------------------------------------------------------
+\cvsection{Dự án}
+\begin{cventries}
+  \cvsimpleentry
+    {\href{https://github.com/phuc16/cosplay-portfolio}{\textbf{cosplay-portfolio}} (đang chạy tại \href{https://kamidayhehe.com}{kamidayhehe.com})}
+    {02/2026 - Hiện tại}
+    {
+      \begin{cvitems}
+        \item {Tự xây dựng và vận hành một shop bán merch cosplay trên production (MySQL, Redis, MinIO, Docker, Nginx).}
+        \item {Xử lý đặt hàng đồng thời (row locking, idempotency key): \textbf{20.000 lượt đặt cho 2.000 sản phẩm, 0 oversell, 0 deadlock}.}
+        \item {Dùng Redis lease (SET NX PX + Lua) để mỗi đơn chỉ do một worker xử lý; 5.000 lần gửi trùng đồng thời chỉ tạo 1 đơn.}
+        \item {1.265 test tự động cho backend và 839 cho frontend.}
+      \end{cvitems}
+    }
+
+  \cvsimpleentry
+    {\href{https://github.com/phuc16/discord-mcp}{\textbf{discord-mcp}} (TypeScript)}
+    {09/2026}
+    {
+      \begin{cvitems}
+        \item {MCP server cung cấp \textbf{102 công cụ Discord} cho Claude và các MCP client khác.}
+        \item {Cơ chế an toàn fail-closed: phân tầng quyền, rate limit, xác nhận trước thao tác nguy hiểm, audit log.}
+      \end{cvitems}
+    }
+
+  \cvsimpleentry
+    {\href{https://github.com/phuc16/super-bot}{\textbf{super-bot}} (Go)}
+    {10/2025 - 09/2026}
+    {
+      \begin{cvitems}
+        \item {Game engine Ma Sói cho Discord viết bằng Go, xây dựng quanh \textbf{state machine}, dùng sequence number để bỏ qua timer cũ.}
+        \item {Lời gọi OpenAI chạy qua worker pool có \textbf{circuit breaker}, retry kèm jitter và giới hạn ngân sách theo ngày.}
+      \end{cvitems}
+    }
+\end{cventries}
+
+%-------------------------------------------------------------------------------
+\cvsection{Học vấn}
+\begin{cventries}
+  \cventrynodesc
+    {Thạc sĩ Khoa học Máy tính}
+    {Trường Đại học Bách khoa, ĐHQG-HCM}
+    {Việt Nam}
+    {09/2025 - Dự kiến 04/2027}
+  \cventrynodesc
+    {Cử nhân Khoa học Máy tính}
+    {Trường Đại học Bách khoa, ĐHQG-HCM}
+    {Việt Nam}
+    {08/2019 - 09/2023}
+\end{cventries}
+
+%-------------------------------------------------------------------------------
+\cvsection{Kỹ năng}
+\begin{cvempty}
+    \begin{cvitems}
+        \item{\textbf{Backend \& Dữ liệu}: Go, SQL, REST, gRPC, Gin, GORM, RabbitMQ, MySQL, PostgreSQL, MongoDB, Redis.}
+        \item{\textbf{Bảo mật}: FIDO2/WebAuthn, OAuth2, OIDC, SAML, JWT, RBAC (Casbin).}
+        \item{\textbf{Hạ tầng \& Giám sát}: Docker, Linux, Nginx, GitLab CI, OpenTelemetry, Prometheus, Grafana.}
+        \item{\textbf{Kiểm thử \& Công cụ AI}: Go testing, load testing, benchmark; Claude Code, MCP server, hook.}
+        \item{\textbf{Ngôn ngữ}: Tiếng Việt (tiếng mẹ đẻ), tiếng Anh (VSTEP B2, 6,5/10; TOEIC 710/990).}
+    \end{cvitems}
+\end{cvempty}
+
+\end{document}
